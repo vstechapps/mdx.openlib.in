@@ -7,7 +7,8 @@
 .md-midnight,
 .md-lavender,
 .md-graphite,
-.md-rose {
+.md-rose,
+.md-elevate {
   --theme-ink: #25221e;
   --theme-muted: #6c665d;
   --theme-heading: #171411;
@@ -131,6 +132,17 @@
   --theme-border: #e2d2d9;
 }
 
+.md-elevate {
+  --theme-ink: #b8c3d6;
+  --theme-muted: #7f8ca3;
+  --theme-heading: #f5f7fb;
+  --theme-accent: #38bdf8;
+  --theme-accent-soft: #17283b;
+  --theme-surface: #0f172a;
+  --theme-code: #080c13;
+  --theme-border: #263348;
+}
+
 .preview-body.font-dm-sans { font-family: "DM Sans", sans-serif; }
 .preview-body.font-manrope { font-family: "Manrope", sans-serif; }
 .preview-body.font-lato { font-family: "Lato", sans-serif; }
@@ -146,6 +158,11 @@
 .theme-lavender { background: #f8f6fc; }
 .theme-graphite { background: #f5f6f6; }
 .theme-rose { background: #fbf6f7; }
+.theme-elevate {
+  background:
+    radial-gradient(circle at top left, rgba(22, 119, 210, 0.14), transparent 32rem),
+    linear-gradient(180deg, #0f172a, #080b12 72%);
+}
 
 .preview-body h1 {
   border-bottom: 2px solid var(--theme-accent);
@@ -232,6 +249,37 @@
   padding-left: 0.75rem;
   opacity: 0.9;
 }
+
+.preview-body.md-elevate h1 {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.preview-body.md-elevate a { color: #38bdf8; text-decoration: underline; }
+.preview-body.md-elevate pre {
+  border-radius: 6px;
+  background: #080c13;
+}
+
+.preview-body.md-elevate code { color: #d6f7eb; }
+.preview-body.md-elevate :not(pre) > code {
+  border: 0;
+  border-radius: 4px;
+  background: #080c13;
+  color: #d6f7eb;
+  padding: 0.1rem 0.3rem;
+}
+
+.preview-body.md-elevate blockquote {
+  border-left: 3px solid #19b98f;
+  background: rgba(25, 185, 143, 0.08);
+  color: #7f8ca3;
+  padding: 0.65rem 0.85rem;
+  opacity: 1;
+}
+
+.preview-body.md-elevate th { background: #17283b; }
+.preview-body.md-elevate li::marker { color: #19b98f; }
 
 @media print {
   @page {
@@ -369,6 +417,11 @@
   body.export-pdf #preview-frame.theme-rose,
   body.export-ppt #preview-frame.theme-rose {
     background: #fbf6f7 !important;
+  }
+
+  body.export-pdf #preview-frame.theme-elevate,
+  body.export-ppt #preview-frame.theme-elevate {
+    background: #0f172a !important;
   }
 
   body.export-pdf .preview-body {
