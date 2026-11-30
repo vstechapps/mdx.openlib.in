@@ -250,11 +250,6 @@
   opacity: 0.9;
 }
 
-.preview-body.md-elevate h1 {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
 .preview-body.md-elevate a { color: #38bdf8; text-decoration: underline; }
 .preview-body.md-elevate pre {
   border-radius: 6px;
@@ -287,18 +282,36 @@
     margin: 14mm;
   }
 
-  @page mdx-ppt-landscape {
-    size: 304.8mm 171.45mm;
+  @page mdx-ppt-16-9 {
+    size: 12in 6.75in;
     margin: 0;
   }
 
-  @page mdx-ppt-portrait {
-    size: 171.45mm 304.8mm;
+  @page mdx-ppt-4-3 {
+    size: 10in 7.5in;
     margin: 0;
   }
 
-  body.export-ppt.export-landscape { page: mdx-ppt-landscape; }
-  body.export-ppt.export-portrait { page: mdx-ppt-portrait; }
+  @page mdx-ppt-1-1 {
+    size: 10in 10in;
+    margin: 0;
+  }
+
+  @page mdx-ppt-3-4 {
+    size: 7.5in 10in;
+    margin: 0;
+  }
+
+  @page mdx-ppt-9-16 {
+    size: 6.75in 12in;
+    margin: 0;
+  }
+
+  body.export-ppt.export-layout-16-9 { page: mdx-ppt-16-9; }
+  body.export-ppt.export-layout-4-3 { page: mdx-ppt-4-3; }
+  body.export-ppt.export-layout-1-1 { page: mdx-ppt-1-1; }
+  body.export-ppt.export-layout-3-4 { page: mdx-ppt-3-4; }
+  body.export-ppt.export-layout-9-16 { page: mdx-ppt-9-16; }
 
   html,
   body {
@@ -365,6 +378,23 @@
   body.export-ppt #preview-frame,
   body.export-pdf #preview-frame *,
   body.export-ppt #preview-frame * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.export-pdf #preview-frame[data-watermark]:not([data-watermark=""])::after {
+    content: attr(data-watermark);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1000;
+    color: rgba(127, 140, 163, 0.3);
+    font: 700 clamp(24px, 4vw, 64px)/1 var(--font);
+    max-width: 80vw;
+    text-align: center;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    transform: translate(-50%, -50%) rotate(-32deg);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -502,14 +532,21 @@
     background: var(--theme-surface);
   }
 
-  body.export-ppt.export-portrait .slide {
+  body.export-ppt .slide {
     width: 100%;
-    aspect-ratio: 9 / 16;
+    height: 100vh;
+    min-height: 100vh;
   }
 
-  body.export-ppt.export-landscape .slide {
-    width: 100%;
-    aspect-ratio: 16 / 9;
+  body.export-ppt.export-layout-16-9 .preview-frame:has(#preview.ppt-mode) .slide { aspect-ratio: 16 / 9; }
+  body.export-ppt.export-layout-4-3 .preview-frame:has(#preview.ppt-mode) .slide { aspect-ratio: 4 / 3; }
+  body.export-ppt.export-layout-1-1 .preview-frame:has(#preview.ppt-mode) .slide { aspect-ratio: 1 / 1; }
+  body.export-ppt.export-layout-3-4 .preview-frame:has(#preview.ppt-mode) .slide { aspect-ratio: 3 / 4; }
+  body.export-ppt.export-layout-9-16 .preview-frame:has(#preview.ppt-mode) .slide { aspect-ratio: 9 / 16; }
+
+  body.export-ppt.export-layout-3-4 .preview-frame:has(#preview.ppt-mode) .slide,
+  body.export-ppt.export-layout-9-16 .preview-frame:has(#preview.ppt-mode) .slide {
+    margin-inline: auto;
   }
 
   body.is-presenting .nav-arrow,

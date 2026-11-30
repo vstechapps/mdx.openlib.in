@@ -25,17 +25,21 @@ Elevate theme). Include
 `css/mdx.theme.css` to apply those theme styles. Include
 `css/mdx-app-ui.css` for the MDX app interface and preview layout. The renderer
 also works without a theme parameter, returning only the rendered content.
-`MDX.exportPreview({ mode: "pdf", scope: "all" })` prints an MDX preview using
-the browser's print dialog.
-For `"ppt"` exports, pass `layout: "landscape"` or `layout: "portrait"`;
-the app defaults to landscape.
+`MDX.exportPreview({ mode: "pdf", scope: "all", watermark: "Course name" })`
+prints an MDX preview with an optional watermark on each page. For `"ppt"`
+exports, `layout` accepts `"16-9"`, `"4-3"`, `"1-1"`, `"3-4"`, or `"9-16"`;
+the app defaults to `"16-9"`. The legacy `"landscape"` and `"portrait"`
+values remain supported.
 
 The app also provides an MD2IMG mode that previews the current slide or all
 slides as PNG images rendered from the preview's HTML styles. Navigate the
 image preview with the left/right arrow keys or on-screen controls, and use the
-download button to save the displayed image. MD2PPT and MD2IMG share a layout
-selector (landscape by default); image exports use 1920 × 1080 for landscape
-and 1080 × 1920 for portrait mobile viewing. Downloaded images use
+download button to save the displayed image. MD2PPT and MD2IMG share an aspect
+ratio selector (16:9 by default); image exports support 16:9 (1920 × 1080),
+4:3 (1440 × 1080), 1:1 (1080 × 1080), 3:4 (1080 × 1440), and 9:16
+(1080 × 1920). Image typography scales with the selected output height.
+Enter optional watermark text in the toolbar to apply it to PDF/PPT pages and
+every exported image. Downloaded images use
 `mdx-image-YYYYMMDD-NN.png` names; PDF and PPT print exports use
 `mdx-pdf-YYYYMMDD` and `mdx-ppt-YYYYMMDD` as their suggested filenames.
 Markdown drafts are automatically saved in the current browser's local storage

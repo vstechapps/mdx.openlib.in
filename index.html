@@ -95,10 +95,13 @@
 
       <div class="toolbar-group toolbar-export">
         <label class="export-scope is-hidden" id="image-layout-wrap">
-          <span class="toolbar-label">Layout</span>
+          <span class="toolbar-label">Aspect ratio</span>
           <select id="image-layout" aria-label="Slide layout">
-            <option value="landscape" selected>Landscape</option>
-            <option value="portrait">Portrait</option>
+            <option value="16-9" selected>16:9 Landscape</option>
+            <option value="4-3">4:3 Standard</option>
+            <option value="1-1">1:1 Square</option>
+            <option value="3-4">3:4 Portrait</option>
+            <option value="9-16">9:16 Portrait</option>
           </select>
         </label>
         <label class="export-scope is-hidden" id="export-scope-wrap">
@@ -107,6 +110,10 @@
             <option value="all">All slides</option>
             <option value="current">Current page</option>
           </select>
+        </label>
+        <label class="export-scope watermark-control">
+          <span class="toolbar-label">Watermark</span>
+          <input id="watermark-input" type="text" maxlength="100" placeholder="Optional text" aria-label="Watermark text" />
         </label>
         <button type="button" id="export-btn" class="btn btn-accent">
           <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 2.75v9m0 0 3.25-3.25M10 11.75 6.75 8.5M3.5 12.5v3.75h13V12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -180,12 +187,12 @@
     <dialog id="image-download-dialog" class="image-download-dialog" aria-labelledby="image-download-title">
       <div class="dialog-head">
         <div>
-          <p class="dialog-eyebrow">INSTAGRAM-READY PNG</p>
+          <p class="dialog-eyebrow">HIGH-RESOLUTION PNG</p>
           <h2 id="image-download-title">Preview your images</h2>
         </div>
         <button type="button" id="image-download-close" class="icon-btn" aria-label="Close dialog" title="Close">&times;</button>
       </div>
-      <p class="dialog-note">Images use 1920 × 1080 in landscape and 1080 × 1920 in portrait. Use the arrows to preview each image.</p>
+      <p class="dialog-note">Images use the selected aspect ratio and high-resolution dimensions. Use the arrows to preview each image.</p>
       <div class="image-preview">
         <button type="button" id="image-download-prev" class="image-nav image-nav-prev" aria-label="Previous image" title="Previous image">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>

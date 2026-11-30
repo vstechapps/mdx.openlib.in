@@ -1,9 +1,12 @@
 (function () {
   const ENRICH_ENDPOINT = "https://api.openlib.in/content/enrich";
   const DRAFT_STORAGE_KEY = "mdx.markdownDraft.v1";
-  const IMAGE_LAYOUTS = {
-    portrait: { width: 1080, height: 1920 },
-    landscape: { width: 1920, height: 1080 },
+  const OUTPUT_LAYOUTS = {
+    "16-9": { width: 1920, height: 1080 },
+    "4-3": { width: 1440, height: 1080 },
+    "1-1": { width: 1080, height: 1080 },
+    "3-4": { width: 1080, height: 1440 },
+    "9-16": { width: 1080, height: 1920 },
   };
   const SAMPLE = `# Ideas to impact
 
@@ -71,6 +74,7 @@ Strong documents help a team move from discussion to clear ownership.
     exportScope: document.getElementById("export-scope"),
     imageLayoutWrap: document.getElementById("image-layout-wrap"),
     imageLayout: document.getElementById("image-layout"),
+    watermarkInput: document.getElementById("watermark-input"),
     mdInput: document.getElementById("md-input"),
     preview: document.getElementById("preview"),
     previewFrame: document.getElementById("preview-frame"),
@@ -119,6 +123,14 @@ Strong documents help a team move from discussion to clear ownership.
     els.preview.className = `preview-body md-${state.theme} font-${state.font}${pptClass}`;
   }
 
+  function applyWatermark() {
+    const watermark = els.watermarkInput.value.trim();
+    [els.previewFrame, ...slides()].forEach((element) => {
+      if (watermark) element.setAttribute("data-watermark", watermark);
+      else element.removeAttribute("data-watermark");
+    });
+  }
+
   function slides() {
     return Array.from(els.preview.querySelectorAll(".slide"));
   }
@@ -159,6 +171,7 @@ Strong documents help a team move from discussion to clear ownership.
     applyTheme();
     const presentation = state.mode !== "pdf";
     els.preview.innerHTML = window.MDX.renderPreview(els.mdInput.value, presentation ? "ppt" : "pdf");
+    applyWatermark();
     els.pptControls.classList.toggle("is-hidden", !presentation);
     els.presentBtn.classList.toggle("is-hidden", state.mode !== "ppt");
     els.exportScopeWrap.classList.toggle("is-hidden", !presentation);
@@ -237,7 +250,7 @@ Strong documents help a team move from discussion to clear ownership.
   async function slideImageBlob(slide) {
     await document.fonts.ready;
 
-    const layout = IMAGE_LAYOUTS[els.imageLayout.value] || IMAGE_LAYOUTS.portrait;
+    const layout = OUTPUT_LAYOUTS[els.imageLayout.value] || OUTPUT_LAYOUTS["16-9"];
     const frame = document.createElement("div");
     frame.id = "image-export-frame";
     frame.className = `${els.previewFrame.className} image-export-frame`;
@@ -248,7 +261,7 @@ Strong documents help a team move from discussion to clear ownership.
     preview.style.cssText = "height:100%;min-height:0;display:block;";
     const slideClone = slide.cloneNode(true);
     slideClone.classList.add("is-active");
-    slideClone.style.cssText = "display:block;width:100%;height:100%;min-height:0;box-sizing:border-box;";
+    slideClone.style.cssText = `display:block;width:100%;height:100%;min-height:0;box-sizing:border-box;padding:${layout.height * 0.063}px ${layout.width * 0.03125}px;`;
     preview.appendChild(slideClone);
     frame.appendChild(preview);
     document.body.appendChild(frame);
@@ -273,6 +286,7 @@ Strong documents help a team move from discussion to clear ownership.
         windowHeight: layout.height,
         windowWidth: layout.width,
         onclone: (clonedDocument) => {
+          clonedDocument.documentElement.style.fontSize = `${16 * layout.height / 1080}px`;
           clonedDocument.getElementById("image-export-frame").style.opacity = "1";
         },
       });
@@ -489,6 +503,8 @@ Strong documents help a team move from discussion to clear ownership.
     render();
   });
 
+  els.watermarkInput.addEventListener("input", applyWatermark);
+
   els.tabs.forEach((tab) => {
     tab.addEventListener("click", () => setMode(tab.dataset.mode));
   });
@@ -532,6 +548,7 @@ Strong documents help a team move from discussion to clear ownership.
       mode: state.mode,
       scope: state.mode === "ppt" ? els.exportScope.value : "all",
       layout: els.imageLayout.value,
+      watermark: els.watermarkInput.value.trim(),
     });
   });
 

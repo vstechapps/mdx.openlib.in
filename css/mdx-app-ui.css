@@ -91,7 +91,7 @@ body {
 .brand-accent { color: var(--accent); }
 .brand-caption {
   color: #93a1af;
-  font-size: 15px;
+  font-size: 15pxmdx ;
   font-weight: 500;
 }
 
@@ -169,7 +169,7 @@ body {
 .toolbar-group { display: flex; flex-direction: column; gap: 0.42rem; }
 .toolbar-label { color: #94a2b0; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .action-row { display: flex; gap: 0.45rem; }
-.toolbar-export { margin-left: auto; flex-direction: row; align-items: end; gap: 0.55rem; }
+.toolbar-export { margin-left: auto; flex-direction: row; flex-wrap: wrap; align-items: end; gap: 0.55rem; }
 
 .file-pick,
 .theme-pick,
@@ -183,7 +183,8 @@ body {
 
 .file-pick input,
 .theme-pick select,
-.export-scope select {
+.export-scope select,
+.export-scope input {
   font: inherit;
   text-transform: none;
   letter-spacing: 0;
@@ -197,8 +198,9 @@ body {
   transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
 
-.file-pick input:hover, .theme-pick select:hover, .export-scope select:hover { border-color: #526274; background-color: #151e28; }
-.file-pick input:focus-visible, .theme-pick select:focus-visible, .export-scope select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.file-pick input:hover, .theme-pick select:hover, .export-scope select:hover, .export-scope input:hover { border-color: #526274; background-color: #151e28; }
+.file-pick input:focus-visible, .theme-pick select:focus-visible, .export-scope select:focus-visible, .export-scope input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.watermark-control input { width: 10rem; }
 .file-pick input::file-selector-button {
   margin: -0.3rem 0.55rem -0.3rem -0.35rem;
   padding: 0.36rem 0.65rem;
@@ -680,20 +682,50 @@ select:focus, button:focus-visible, input:focus-visible { outline: 2px solid var
   display: block;
 }
 
-.preview-frame.layout-landscape:has(#preview.ppt-mode) .slide {
+.preview-frame.layout-16-9:has(#preview.ppt-mode) .slide {
   aspect-ratio: 16 / 9;
   min-height: 0;
 }
 
-.preview-frame.layout-portrait:has(#preview.ppt-mode) .slide {
+.preview-frame.layout-4-3:has(#preview.ppt-mode) .slide {
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+}
+
+.preview-frame.layout-1-1:has(#preview.ppt-mode) .slide {
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+}
+
+.preview-frame.layout-3-4:has(#preview.ppt-mode) .slide,
+.preview-frame.layout-9-16:has(#preview.ppt-mode) .slide {
   width: min(100%, 22rem);
-  aspect-ratio: 9 / 16;
   min-height: 0;
   margin-inline: auto;
 }
 
-.image-export-frame .slide {
-  padding: 18mm 16mm;
+.preview-frame.layout-3-4:has(#preview.ppt-mode) .slide { aspect-ratio: 3 / 4; }
+.preview-frame.layout-9-16:has(#preview.ppt-mode) .slide { aspect-ratio: 9 / 16; }
+
+.image-export-frame .slide { position: relative; overflow: hidden; }
+
+.image-export-frame .slide[data-watermark]:not([data-watermark=""])::after,
+body.export-ppt .slide[data-watermark]:not([data-watermark=""])::after {
+  content: attr(data-watermark);
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: rgba(127, 140, 163, 0.3);
+  font: 700 clamp(2rem, 4vh, 5rem)/1 var(--font);
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  transform: rotate(-32deg);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 .ppt-controls {
@@ -868,7 +900,9 @@ body.is-presenting .slide.is-active {
   .toolbar-actions .action-row .btn { flex: 1 1 auto; }
   .toolbar-theme, .toolbar-font { flex: 1 1 calc(50% - 0.5rem); min-width: 0; }
   .toolbar-theme select, .toolbar-font select { width: 100%; }
-  .toolbar-export { width: 100%; justify-content: flex-end; }
+  .toolbar-export { width: 100%; justify-content: flex-start; }
+  .watermark-control { flex: 1 1 100%; }
+  .watermark-control input { width: 100%; }
   .workspace { padding-inline: 0.8rem; }
   .pane-head { gap: 0.4rem; }
   .editor-head-actions { max-width: 58%; }
