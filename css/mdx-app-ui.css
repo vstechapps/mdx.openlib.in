@@ -718,8 +718,8 @@ body.export-ppt .slide[data-watermark]:not([data-watermark=""])::after {
   display: grid;
   place-items: center;
   overflow: hidden;
-  color: rgba(127, 140, 163, 0.3);
-  font: 700 clamp(2rem, 4vh, 5rem)/1 var(--font);
+  color: rgba(127, 140, 163, 0.1);
+  font: 700 clamp(10rem, 20vh, 25rem)/1 var(--font);
   text-align: center;
   overflow-wrap: anywhere;
   pointer-events: none;

@@ -388,8 +388,8 @@
     top: 50%;
     left: 50%;
     z-index: 1000;
-    color: rgba(127, 140, 163, 0.3);
-    font: 700 clamp(24px, 4vw, 64px)/1 var(--font);
+    color: rgba(127, 140, 163, 0.1);
+    font: 700 clamp(120px, 20vw, 320px)/1 var(--font);
     max-width: 80vw;
     text-align: center;
     overflow-wrap: anywhere;
