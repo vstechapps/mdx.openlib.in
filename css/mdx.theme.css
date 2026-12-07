@@ -195,6 +195,11 @@
   margin: 0 0 0.85rem;
 }
 
+.preview-body ul,
+.preview-body ol {
+  padding-inline-start: 1.5rem;
+}
+
 .preview-body a { color: var(--theme-accent); font-weight: 650; }
 .preview-body hr { border: 0; border-top: 1px solid var(--theme-border); margin: 1.5rem 0; }
 .preview-body li::marker { color: var(--theme-accent); }
